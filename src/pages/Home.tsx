@@ -20,11 +20,13 @@ export default function Home() {
   return (
     <div className="portfolio" id="top">
       <div className="portfolio-shell">
-        <header className="portfolio-header">
-          <a href="#top">{content.navbar.brandName}</a>
-        </header>
         <main>
-          <Hero content={content.hero} role={content.navbar.brandTagline} socialLinks={content.socialLinks} />
+          <Hero
+            content={content.hero}
+            brand={content.navbar.brandName}
+            role={content.navbar.brandTagline}
+            socialLinks={content.socialLinks}
+          />
           <div className="portfolio-layout">
             <Navbar />
             <div className="portfolio-sections">

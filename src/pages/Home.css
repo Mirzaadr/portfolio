@@ -19,9 +19,23 @@
 .portfolio a:hover { text-decoration: underline; text-underline-offset: .25em; }
 .portfolio a:focus-visible { outline: 2px solid var(--violet); outline-offset: 4px; }
 .portfolio-header a { color: var(--plum); font-weight: 750; }
-.portfolio-hero { position: relative; isolation: isolate; min-height: 28rem; display: grid; align-items: center; border-bottom: 1px solid var(--rule); }
+.portfolio-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  border-bottom: 1px solid var(--rule);
+}
+.portfolio-hero-footer {
+  padding-bottom: clamp(1.75rem, 8svh, 4.5rem);
+  font-size: .92rem;
+}
+.portfolio-hero-footer a { display: inline-block; padding-block: .6rem; }
+.portfolio-hero-footer span { margin-inline-start: .3rem; }
 .portfolio-wave { position: absolute; inset: 0 0 0 auto; width: 67%; height: 100%; z-index: -1; pointer-events: none; }
-.portfolio-intro { padding-block: 4rem; }
+.portfolio-intro { align-self: center; padding-block: clamp(2rem, 7svh, 4rem); }
 .portfolio-role { color: var(--violet); text-transform: uppercase; letter-spacing: .11em; font-size: .79rem; font-weight: 650; }
 .portfolio h1, .portfolio h2 { font-family: var(--display); font-weight: 400; }
 .portfolio h1 { font-size: clamp(3.2rem, 7.4vw, 6rem); line-height: .98; letter-spacing: -.025em; margin: .55rem 0 .8rem; }
@@ -59,7 +73,21 @@
   .portfolio-index ul { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
   .portfolio-entry { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
   .portfolio-technology div { grid-template-columns: 5rem minmax(0, 1fr); gap: .75rem; }
-  .portfolio-hero { min-height: 0; }
-  .portfolio-intro { padding-block: 3.2rem 7rem; }
-  .portfolio-wave { inset: auto 0 0; width: 100%; height: 10rem; }
+  .portfolio-wave { inset: auto 0 3rem; width: 100%; height: clamp(5rem, 23svh, 12rem); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.portfolio) { scroll-behavior: smooth; }
+
+  @supports (animation-timeline: scroll(root block)) {
+    .portfolio-wave {
+      animation: ink-handoff linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 85svh;
+    }
+  }
+}
+
+@keyframes ink-handoff {
+  to { opacity: .25; transform: translateY(-3rem); }
 }
