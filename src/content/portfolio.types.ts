@@ -6,16 +6,13 @@ export interface NavLabels {
 
 export interface NavbarContent {
   brandName: string;
-  brandTagline: string;
   labels: NavLabels;
 }
 
 export interface HeroContent {
   heading: string;
-  subtitleLine1: string;
-  subtitleLine2: string;
+  description: string;
   aboutLabel: string;
-  projectsLabel: string;
 }
 
 export interface AboutContent {

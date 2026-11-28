@@ -21,12 +21,7 @@ export default function Home() {
     <div className="portfolio" id="top">
       <div className="portfolio-shell">
         <main>
-          <Hero
-            content={content.hero}
-            brand={content.navbar.brandName}
-            role={content.navbar.brandTagline}
-            socialLinks={content.socialLinks}
-          />
+          <Hero content={content.hero} brand={content.navbar.brandName} />
           <div className="portfolio-layout">
             <Navbar />
             <div className="portfolio-sections">
