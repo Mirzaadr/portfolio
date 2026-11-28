@@ -2,7 +2,7 @@
   "documentTitle": "Mirza Andre | Fullstack Developer",
   "navbar": {
     "brandName": "Mirza Andre",
-    "brandTagline": "Fullstack Developer",
+    "brandTagline": "Full-stack Developer",
     "labels": {
       "about": "About",
       "work": "Works",
@@ -10,9 +10,9 @@
     }
   },
   "hero": {
-    "heading": "Hi, I'm Mirza Andre",
+    "heading": "Hi, I’m Mirza Andre.",
     "subtitleLine1": "Fullstack Developer | Mobile & Web Engineer.",
-    "subtitleLine2": "Building clean, scalable apps for real-world impact.",
+    "subtitleLine2": "I build mobile and web apps with React Native, React, and .NET.",
     "aboutLabel": "About Me",
     "projectsLabel": "View Projects"
   },
@@ -194,5 +194,5 @@
     "heading": "Let’s Connect",
     "description": "Interested in working together or have a question? Reach out!"
   },
-  "footer": "Built with React & Framer Motion — © 2025 Mirza Andre"
+  "footer": "Built with React — © 2025 Mirza Andre"
 }

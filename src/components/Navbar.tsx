@@ -1,60 +1,47 @@
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
-import type { NavbarContent } from "@/content/portfolio.types";
+import { useEffect, useState } from "react";
 
-const Navbar = ({ content }: { content: NavbarContent }) => {
-  const [active, setActive] = useState("");
-  const [open, setOpen] = useState(false);
-  const Icon = open ? X : Menu;
-  const navLinks = [
-    { id: "about", title: content.labels.about },
-    { id: "work", title: content.labels.work },
-    { id: "contact", title: content.labels.contact },
-  ];
+const sections = [
+  ["about", "About"],
+  ["work", "Experience"],
+  ["tech", "Tech Stack"],
+  ["projects", "Projects"],
+  ["contact", "Contact"],
+] as const;
+
+export default function Navbar() {
+  const [active, setActive] = useState<string>("about");
+
+  useEffect(() => {
+    const update = () => {
+      const threshold = Math.min(160, window.innerHeight / 3);
+      const reachedBottom = window.scrollY > 0 &&
+        Math.ceil(window.scrollY + window.innerHeight) >= document.documentElement.scrollHeight;
+      if (reachedBottom) {
+        setActive("contact");
+        return;
+      }
+      let next: string = "about";
+      for (const [id] of sections) {
+        if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= threshold) next = id;
+      }
+      setActive(next);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   return (
-    <nav className="sm:px-16 px-6 w-full flex items-center py-5 fixed top-0 z-20 bg-secondary">
-      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
-        <a href={import.meta.env.BASE_URL}>
-          <p>
-            {content.brandName} &nbsp;
-            <span className="sm:block hidden">| {content.brandTagline}</span>
-          </p>
-        </a>
-        <ul className="list-none hidden sm:flex flex-row gap-10">
-          {navLinks.map((link) => (
-            <li key={link.id}>
-              <a href={`#${link.id}`}>{link.title}</a>
-            </li>
-          ))}
-        </ul>
-        <div className="sm:hidden flex flex-1 justify-end items-center">
-          <Icon
-            className="w-[28px] h-[28px] cursor-pointer text-black"
-            onClick={() => setOpen(!open)}
-          />
-          <div
-            className={`${open ? "flex" : "hidden"} p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[140px] z-10 rounded-xl`}
-          >
-            <ul className="list-none flex justify-end items-start flex-col gap-4">
-              {navLinks.map((link) => (
-                <li
-                  key={link.id}
-                  className={`${active === link.title ? "text-white" : "text-secondary"} font-poppins font-medium cursor-pointer text-[16px]`}
-                  onClick={() => {
-                    setOpen(!open);
-                    setActive(link.title);
-                  }}
-                >
-                  <a href={`#${link.id}`}>{link.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
+    <nav className="portfolio-index" aria-label="Portfolio sections">
+      <ul>
+        {sections.map(([id, label]) => (
+          <li key={id}><a href={`#${id}`} aria-current={id === active ? "location" : undefined}>{label}</a></li>
+        ))}
+      </ul>
     </nav>
   );
-};
-
-export default Navbar;
+}
